@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Tailwind v4 Dark Mode Strategy */
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+.font-arabic { font-family: 'Amiri', serif; }
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
+
+.font-arabic {
+  font-family: 'Amiri', serif;
+}
+
+.font-urdu {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  line-height: 2.8; /* Urdu needs more height to look clean */
+}
+
+@theme {
+  /* Adding a custom soft shadow for Light Mode Pro look */
+  --shadow-premium: 0 10px 30px -10px rgba(0, 0, 0, 0.04), 0 4px 10px -5px rgba(0, 0, 0, 0.02);
+  --shadow-emerald-glow: 0 20px 40px -15px rgba(16, 185, 129, 0.15);
+}
+
+@layer base {
+  body {
+    /* The Secret: Slate-50 background for a premium 'paper' feel */
+    @apply bg-slate-50 text-slate-900 transition-colors duration-500 antialiased;
+  }
+
+  /* Dark mode overrides */
+  .dark body {
+    @apply bg-slate-950 text-slate-100;
+  }
+}
+
+@layer components {
+  /* Light Mode 'Pro' Card: White background on Slate-50 background */
+  .card-premium {
+    @apply bg-white border border-slate-200/60 shadow-[var(--shadow-premium)] 
+           hover:shadow-[var(--shadow-emerald-glow)] transition-all duration-500 rounded-[2rem];
+  }
+
+  /* The 'Frosted' effect for Light Mode Navbars */
+  .glass-light {
+    @apply bg-white/70 backdrop-blur-xl border-b border-white shadow-sm;
+  }
+}
